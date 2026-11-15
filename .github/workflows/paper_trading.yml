@@ -1,0 +1,37 @@
+# 模擬取引(実弾注文なし)の注文案を毎日つくる。時刻はUTC。
+# このワークフローは注文を出しません。注文はユーザーの承認後に模擬口座で出します。
+name: paper-plan
+on:
+  schedule:
+    - cron: "4 9 * * 1-5"   # 平日 18:04 JST(GitHubの混雑で数分〜数十分遅れることがある)
+  workflow_dispatch: {}      # 手動実行用(Actions画面の Run workflow)
+permissions:
+  contents: write
+concurrency: paper-trading
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Asia/Tokyo
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 標準ライブラリだけで動くので pip install は不要
+      - name: 注文案をつくる
+        run: |
+          mkdir -p paper_orders
+          python paper_signals.py plan | tee plan_output.txt
+          d=$(python -c "import json,glob;f=sorted(glob.glob('paper_orders/orders_*.json'))[-1];print(json.load(open(f,encoding='utf-8'))['signal_date'])")
+          cp plan_output.txt "paper_orders/orders_${d}.txt"
+          { echo '```'; cat plan_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 注文案をコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add paper_orders/
+          git diff --cached --quiet || git commit -m "注文案 $(date +%F)"
+          git push

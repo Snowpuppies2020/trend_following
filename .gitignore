@@ -1,0 +1,7 @@
+*_api_key.txt
+*_key.txt
+*.key
+.env
+__pycache__/
+data_cache/
+*.html
