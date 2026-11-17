@@ -19,6 +19,11 @@
       "shares": 900,
       "entry_date": "2026-11-16",
       "price": 2815.0
+    },
+    "7012.T": {
+      "shares": 2300,
+      "entry_date": "2026-11-17",
+      "price": 1717.0
     }
   },
   "etf_shares": 0,
@@ -78,6 +83,13 @@
       "side": "buy",
       "qty": 900,
       "price": 2815.0
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "7012.T",
+      "side": "buy",
+      "qty": 2300,
+      "price": 1717.0
     }
   ]
 }
