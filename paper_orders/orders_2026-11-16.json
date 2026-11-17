@@ -1,12 +1,6 @@
 {
   "signal_date": "2026-11-16",
   "market_down": true,
-  "total": 21204274.0,
-  "orders": [
-    {
-      "symbol": "7012.T",
-      "side": "buy",
-      "qty": 2300
-    }
-  ]
+  "total": 20552561.0,
+  "orders": []
 }
