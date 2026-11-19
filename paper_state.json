@@ -1,10 +1,5 @@
 {
   "positions": {
-    "6981.T": {
-      "shares": 200,
-      "entry_date": "2026-11-09",
-      "price": 4952.0
-    },
     "5803.T": {
       "shares": 1300,
       "entry_date": "2026-11-09",
@@ -24,6 +19,11 @@
       "shares": 2300,
       "entry_date": "2026-11-17",
       "price": 1717.0
+    },
+    "6268.T": {
+      "shares": 1100,
+      "entry_date": "2026-11-19",
+      "price": 3406.0
     }
   },
   "etf_shares": 0,
@@ -90,6 +90,20 @@
       "side": "buy",
       "qty": 2300,
       "price": 1717.0
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "6981.T",
+      "side": "sell",
+      "qty": 200,
+      "price": 4990.0
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "6268.T",
+      "side": "buy",
+      "qty": 1100,
+      "price": 3406.0
     }
   ]
 }
