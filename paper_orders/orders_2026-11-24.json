@@ -1,0 +1,29 @@
+{
+  "signal_date": "2026-11-24",
+  "market_down": true,
+  "total": 19230463.0,
+  "orders": [
+    {
+      "symbol": "5803.T",
+      "side": "sell",
+      "qty": 1300,
+      "reason": "保有10営業日"
+    },
+    {
+      "symbol": "5801.T",
+      "side": "sell",
+      "qty": 2000,
+      "reason": "保有10営業日"
+    },
+    {
+      "symbol": "5713.T",
+      "side": "buy",
+      "qty": 400
+    },
+    {
+      "symbol": "5706.T",
+      "side": "buy",
+      "qty": 100
+    }
+  ]
+}
