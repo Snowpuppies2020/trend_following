@@ -1,0 +1,29 @@
+{
+  "signal_date": "2026-11-26",
+  "market_down": true,
+  "total": 19104683.0,
+  "orders": [
+    {
+      "symbol": "6268.T",
+      "side": "sell",
+      "qty": 1100,
+      "reason": "終値3,268.0 > 5日線3,246.2"
+    },
+    {
+      "symbol": "5713.T",
+      "side": "sell",
+      "qty": 400,
+      "reason": "終値5,747.0 > 5日線5,631.8"
+    },
+    {
+      "symbol": "9984.T",
+      "side": "buy",
+      "qty": 1300
+    },
+    {
+      "symbol": "5801.T",
+      "side": "buy",
+      "qty": 700
+    }
+  ]
+}
