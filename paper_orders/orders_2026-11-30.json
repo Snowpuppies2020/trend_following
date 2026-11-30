@@ -1,0 +1,42 @@
+{
+  "signal_date": "2026-11-30",
+  "market_down": true,
+  "total": 20679083.0,
+  "orders": [
+    {
+      "symbol": "7012.T",
+      "side": "sell",
+      "qty": 2300,
+      "reason": "終値1,645.0 > 5日線1,553.9"
+    },
+    {
+      "symbol": "6268.T",
+      "side": "sell",
+      "qty": 1100,
+      "reason": "終値3,540.0 > 5日線3,345.6"
+    },
+    {
+      "symbol": "5713.T",
+      "side": "sell",
+      "qty": 400,
+      "reason": "終値6,542.0 > 5日線5,883.6"
+    },
+    {
+      "symbol": "5706.T",
+      "side": "sell",
+      "qty": 100,
+      "reason": "終値1,302.0 > 5日線1,182.8"
+    },
+    {
+      "symbol": "5803.T",
+      "side": "sell",
+      "qty": 1800,
+      "reason": "終値2,402.0 > 5日線2,231.8"
+    },
+    {
+      "symbol": "7211.T",
+      "side": "buy",
+      "qty": 14500
+    }
+  ]
+}
