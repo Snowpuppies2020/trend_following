@@ -1,0 +1,29 @@
+# 改善案のバックテスト(検証用ブランチでだけ動く。注文は出さない)
+name: bt-improve
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["bt_improve.py", ".github/workflows/bt_improve.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Tokyo
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: バックテスト
+        run: python bt_improve.py | tee bt_result.txt
+      - name: 結果をコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f bt_result.txt
+          git commit -m "改善案バックテストの結果" && git push
