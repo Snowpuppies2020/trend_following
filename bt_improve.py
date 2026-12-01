@@ -159,6 +159,52 @@ def run(d, etf, down, cfg: Cfg, capital=1_000_000):
     return equity, expo, trades
 
 
+def momentum(d, etf, down, top=10, look=252, skip=21, regime=False, fee=0.001, capital=1_000_000):
+    """
+    本来のトレンドフォロー(銘柄間のモメンタム)との比較用。
+    月末に、過去12か月(直近1か月を除く)の上昇率が大きい top 銘柄を選び、翌営業日の寄付きで均等に入れ替える。
+    regime=True なら、日経平均が200日線より下の月は全部現金にする。使っていない資金は現金。
+    """
+    C, O = d["C"], d["O"]
+    N, T = len(C), len(etf)
+    days = [b.day for b in etf]
+    cash, sh = capital, {}
+    pending = None
+    equity, expo, trades = [], [], []
+    for i in range(T):
+        if pending is not None:
+            value = cash + sum(n * O[k][i] for k, n in sh.items())
+            tgt = {k: value / len(pending) for k in pending} if pending else {}
+            for k in list(sh):
+                cur = sh[k] * O[k][i]
+                want = tgt.get(k, 0.0)
+                if want < cur:
+                    sold = (cur - want) / O[k][i]
+                    cash += sold * O[k][i] * (1 - fee)
+                    sh[k] -= sold
+                    if sh[k] <= 1e-9:
+                        del sh[k]
+            for k, want in tgt.items():
+                cur = sh.get(k, 0.0) * O[k][i]
+                if want > cur:
+                    spend = min(want - cur, cash)
+                    sh[k] = sh.get(k, 0.0) + spend * (1 - fee) / O[k][i]
+                    cash -= spend
+            pending = None
+        stocks = sum(n * C[k][i] for k, n in sh.items())
+        value = cash + stocks
+        equity.append(value)
+        expo.append(stocks / value if value > 0 else 0)
+        month_end = i + 1 < T and days[i + 1].month != days[i].month
+        if month_end and i >= look:
+            if regime and down[i]:
+                pending = []
+            else:
+                sc = sorted((-(C[k][i - skip] / C[k][i - look] - 1), k) for k in range(N))
+                pending = [k for _, k in sc[:top]]
+    return equity, expo, trades
+
+
 def stats(days, eq, expo, trades):
     r = [eq[i] / eq[i - 1] - 1 for i in range(1, len(eq))]
     m = sum(r) / len(r)
@@ -260,6 +306,29 @@ def main():
           f"{'勝率':>6}{'平均':>7}{'最悪':>8}" + "".join(f"{p[0]:>8}" for p in periods))
     for name, cfg in variants:
         eq, expo, trades = run(d, etf, down, cfg)
+        s = stats(days, eq, expo, trades)
+        line = (f"{name:<24}{s['cagr']:>6.1f}%{s['dd']:>7.1f}%{s['sharpe']:>8.2f}{s['mar']:>7.2f}"
+                f"{s['expo']:>6.0f}%{s['n']:>7}{s.get('win', 0):>5.0f}%{s.get('avg', 0):>+6.2f}%"
+                f"{s.get('worst', 0):>+7.1f}%")
+        for _, d0, d1 in periods:
+            v = sub_cagr(days, eq, d0, d1)
+            line += f"{v:>+7.1f}%" if v is not None else f"{'-':>8}"
+        print(line, flush=True)
+    print("\n--- 参考: 1回あたりの利益(コスト前)と、別の考え方の戦略 ---")
+    more = [
+        ("0 現行 コスト0.05%", replace(base, fee=0.0005)),
+        ("11 下げ10%以上 コスト0%", replace(base, th=0.10, fee=0.0)),
+        ("11' 下げ10%以上", replace(base, th=0.10)),
+        ("12 枠10+損切り8%+相関", replace(base, slots=10, stop=0.08, corr=0.6)),
+    ]
+    rows = [(n, *run(d, etf, down, c)) for n, c in more]
+    rows += [("M モメンタム上位10(月次)", *momentum(d, etf, down)),
+             ("M' モメンタム+200日線で現金", *momentum(d, etf, down, regime=True)),
+             ("M'' モメンタム上位20+200日線", *momentum(d, etf, down, top=20, regime=True))]
+    # ETFを買って持ち続けた場合
+    e0 = etf[0].open
+    rows.append(("ETF 買って放置", [1_000_000 * b.close / e0 for b in etf], [0.0] * len(etf), []))
+    for name, eq, expo, trades in rows:
         s = stats(days, eq, expo, trades)
         line = (f"{name:<24}{s['cagr']:>6.1f}%{s['dd']:>7.1f}%{s['sharpe']:>8.2f}{s['mar']:>7.2f}"
                 f"{s['expo']:>6.0f}%{s['n']:>7}{s.get('win', 0):>5.0f}%{s.get('avg', 0):>+6.2f}%"
