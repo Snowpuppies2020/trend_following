@@ -4,6 +4,11 @@
       "shares": 14500,
       "entry_date": "2026-12-01",
       "price": 283.1
+    },
+    "7951.T": {
+      "shares": 3100,
+      "entry_date": "2026-12-02",
+      "price": 1317.5
     }
   },
   "etf_shares": 0,
@@ -168,6 +173,13 @@
       "side": "buy",
       "qty": 14500,
       "price": 283.1
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "7951.T",
+      "side": "buy",
+      "qty": 3100,
+      "price": 1317.5
     }
   ]
 }
