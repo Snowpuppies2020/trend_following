@@ -1,0 +1,12 @@
+{
+  "signal_date": "2026-12-01",
+  "market_down": true,
+  "total": 20623603.0,
+  "orders": [
+    {
+      "symbol": "7951.T",
+      "side": "buy",
+      "qty": 3100
+    }
+  ]
+}
