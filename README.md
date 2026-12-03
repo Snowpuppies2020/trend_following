@@ -13,7 +13,7 @@
 - `paper_state.json` 保有銘柄と買った日
 - `paper_account.json` 模擬口座の現金・買付余力(約定確認のたびに更新)
 - `paper_log.md` 総資産の推移
-- `paper_orders/` 毎日の注文案(.json と .txt)
+- `paper_orders/` 毎日の注文案(.json と .txt)。.json の `orders` は前日夕方に出す注文、`after_sells` は翌朝の約定確認で売りの約定を確かめてから成行で出す追加買い(ETFの買いを含む)、`warnings` は注文案が出ていない・記録が更新されていないなどの注意
 
 ## はじめの設定(ユーザーが行う)
 1. GitHubで非公開(Private)の空リポジトリを作る
