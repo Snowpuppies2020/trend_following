@@ -9,6 +9,21 @@
       "shares": 3100,
       "entry_date": "2026-12-02",
       "price": 1317.5
+    },
+    "4543.T": {
+      "shares": 1600,
+      "entry_date": "2026-12-03",
+      "price": 2558.5
+    },
+    "8267.T": {
+      "shares": 3500,
+      "entry_date": "2026-12-03",
+      "price": 1182.5
+    },
+    "9020.T": {
+      "shares": 500,
+      "entry_date": "2026-12-03",
+      "price": 3970.0
     }
   },
   "etf_shares": 0,
@@ -180,6 +195,27 @@
       "side": "buy",
       "qty": 3100,
       "price": 1317.5
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "4543.T",
+      "side": "buy",
+      "qty": 1600,
+      "price": 2558.5
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "8267.T",
+      "side": "buy",
+      "qty": 3500,
+      "price": 1182.5
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "9020.T",
+      "side": "buy",
+      "qty": 500,
+      "price": 3970.0
     }
   ]
 }
