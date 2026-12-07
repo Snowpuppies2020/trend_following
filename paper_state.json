@@ -1,10 +1,5 @@
 {
   "positions": {
-    "7951.T": {
-      "shares": 3100,
-      "entry_date": "2026-12-02",
-      "price": 1317.5
-    },
     "4543.T": {
       "shares": 1600,
       "entry_date": "2026-12-03",
@@ -14,6 +9,11 @@
       "shares": 3500,
       "entry_date": "2026-12-03",
       "price": 1182.5
+    },
+    "7201.T": {
+      "shares": 17100,
+      "entry_date": "2026-12-07",
+      "price": 242.6
     }
   },
   "etf_shares": 0,
@@ -220,6 +220,20 @@
       "side": "sell",
       "qty": 500,
       "price": 3902.0
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "7951.T",
+      "side": "sell",
+      "qty": 3100,
+      "price": 1330.5
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "7201.T",
+      "side": "buy",
+      "qty": 17100,
+      "price": 242.6
     }
   ]
 }
