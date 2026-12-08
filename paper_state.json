@@ -1,10 +1,5 @@
 {
   "positions": {
-    "4543.T": {
-      "shares": 1600,
-      "entry_date": "2026-12-03",
-      "price": 2558.5
-    },
     "8267.T": {
       "shares": 3500,
       "entry_date": "2026-12-03",
@@ -14,6 +9,21 @@
       "shares": 17100,
       "entry_date": "2026-12-07",
       "price": 242.6
+    },
+    "5714.T": {
+      "shares": 500,
+      "entry_date": "2026-12-08",
+      "price": 7459.0
+    },
+    "8591.T": {
+      "shares": 700,
+      "entry_date": "2026-12-08",
+      "price": 5391.57
+    },
+    "8233.T": {
+      "shares": 1400,
+      "entry_date": "2026-12-08",
+      "price": 2036.79
     }
   },
   "etf_shares": 0,
@@ -234,6 +244,48 @@
       "side": "buy",
       "qty": 17100,
       "price": 242.6
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "4543.T",
+      "side": "sell",
+      "qty": 1600,
+      "price": 2550.5
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "5714.T",
+      "side": "buy",
+      "qty": 500,
+      "price": 7459.0
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "8591.T",
+      "side": "buy",
+      "qty": 500,
+      "price": 5379.0
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "8233.T",
+      "side": "buy",
+      "qty": 200,
+      "price": 2065.5
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "8591.T",
+      "side": "buy",
+      "qty": 200,
+      "price": 5423.0
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "8233.T",
+      "side": "buy",
+      "qty": 1200,
+      "price": 2032.0
     }
   ]
 }
