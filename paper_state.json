@@ -10,11 +10,6 @@
       "entry_date": "2026-12-08",
       "price": 5391.57
     },
-    "8035.T": {
-      "shares": 500,
-      "entry_date": "2026-12-14",
-      "price": 7735.6
-    },
     "5019.T": {
       "shares": 3600,
       "entry_date": "2026-12-14",
@@ -24,6 +19,11 @@
       "shares": 500,
       "entry_date": "2026-12-16",
       "price": 7528.4
+    },
+    "4911.T": {
+      "shares": 1000,
+      "entry_date": "2026-12-17",
+      "price": 4005.9
     }
   },
   "etf_shares": 0,
@@ -363,6 +363,27 @@
       "side": "buy",
       "qty": 400,
       "price": 7507.0
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "8035.T",
+      "side": "sell",
+      "qty": 500,
+      "price": 8350.0
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "4911.T",
+      "side": "buy",
+      "qty": 300,
+      "price": 4001.0
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "4911.T",
+      "side": "buy",
+      "qty": 700,
+      "price": 4008.0
     }
   ]
 }
