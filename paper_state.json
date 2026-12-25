@@ -9,16 +9,6 @@
       "shares": 700,
       "entry_date": "2026-12-24",
       "price": 6185.0
-    },
-    "2432.T": {
-      "shares": 1700,
-      "entry_date": "2026-12-24",
-      "price": 2588.5
-    },
-    "4911.T": {
-      "shares": 1000,
-      "entry_date": "2026-12-24",
-      "price": 4101.0
     }
   },
   "etf_shares": 0,
@@ -526,6 +516,20 @@
       "side": "buy",
       "qty": 500,
       "price": 4069.0
+    },
+    {
+      "date": "2026-12-25",
+      "symbol": "2432.T",
+      "side": "sell",
+      "qty": 1700,
+      "price": 2613.5
+    },
+    {
+      "date": "2026-12-25",
+      "symbol": "4911.T",
+      "side": "sell",
+      "qty": 1000,
+      "price": 4081.0
     }
   ]
 }
