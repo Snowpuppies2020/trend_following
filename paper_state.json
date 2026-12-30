@@ -9,11 +9,6 @@
       "shares": 700,
       "entry_date": "2026-12-24",
       "price": 6185.0
-    },
-    "6857.T": {
-      "shares": 100,
-      "entry_date": "2026-12-29",
-      "price": 26840.0
     }
   },
   "etf_shares": 0,
@@ -556,6 +551,13 @@
       "side": "buy",
       "qty": 100,
       "price": 26840.0
+    },
+    {
+      "date": "2026-12-30",
+      "symbol": "6857.T",
+      "side": "sell",
+      "qty": 100,
+      "price": 26760.0
     }
   ]
 }
